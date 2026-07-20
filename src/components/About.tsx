@@ -39,8 +39,8 @@ export default function About() {
 
             <div className="flex justify-center">
               <a
-                href="/AM-CV-Eng.pdf"
-                download="AM-CV-Eng.pdf"
+                href="/CV-MaseratiAlberto.pdf"
+                download="CV-MaseratiAlberto.pdf"
                 className="inline-flex items-center px-6 py-3 rounded-lg bg-primary text-white hover:bg-primary-dark transition-colors font-medium"
               >
                 {t('downloadCV')}
