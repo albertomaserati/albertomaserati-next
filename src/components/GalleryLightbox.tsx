@@ -6,9 +6,10 @@ import Image from 'next/image';
 type GalleryLightboxProps = {
   images: string[];
   title: string;
+  portrait?: boolean;
 };
 
-export default function GalleryLightbox({ images, title }: GalleryLightboxProps) {
+export default function GalleryLightbox({ images, title, portrait = false }: GalleryLightboxProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const closeLightbox = () => setActiveIndex(null);
@@ -50,13 +51,13 @@ export default function GalleryLightbox({ images, title }: GalleryLightboxProps)
 
   return (
     <>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className={`grid gap-6 ${portrait ? 'grid-cols-2 md:grid-cols-4' : 'md:grid-cols-2'}`}>
         {images.map((image, index) => (
           <button
             key={`${image}-${index}`}
             type="button"
             onClick={() => setActiveIndex(index)}
-            className="relative aspect-video rounded-2xl overflow-hidden shadow-lg bg-gray-200 dark:bg-gray-800 text-left transition-transform duration-300 hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className={`relative ${portrait ? 'aspect-[9/16]' : 'aspect-video'} rounded-2xl overflow-hidden shadow-lg bg-gray-200 dark:bg-gray-800 text-left transition-transform duration-300 hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
             aria-label={`Open image ${index + 1}`}
           >
             <Image
