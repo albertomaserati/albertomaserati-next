@@ -8,13 +8,41 @@ export type Project = {
   title: Record<Locale, string>;
   description: Record<Locale, string>;
   longDescription: Record<Locale, string>;
-  image: string;
+  image: string | Record<Locale, string>;
   imageFill?: boolean;
   techStack?: string[];
-  gallery?: string[];
+  gallery?: string[] | Record<Locale, string[]>;
+  galleryPortrait?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    id: 10,
+    slug: 'amaseset',
+    title: {
+      en: 'AmaseSet',
+      it: 'AmaseSet',
+    },
+    description: {
+      en: 'Interval timer and gym routines app for Android and iOS, built with Kotlin Multiplatform.',
+      it: 'App per Android e iOS con timer a intervalli e schede da palestra, realizzata con Kotlin Multiplatform.',
+    },
+    longDescription: {
+      en: 'AmaseSet is a personal project that brings together two things I use when I train: an interval timer for HIIT and Tabata workouts, and my gym routines.\n\nThe timer shows a large countdown, the next activity and the total time left, with the whole screen taking the color of the current phase, plus audio and haptic cues. Routines keep track of sets, reps and weights, and of whether to increase the load next time.\n\nThe UI and logic are written once with Kotlin Multiplatform and Compose Multiplatform, and shared between Android and iOS. The domain logic is kept separate from the UI and covered by tests that run on both platforms.',
+      it: 'AmaseSet è un progetto personale che riunisce due cose che uso quando mi alleno: un timer a intervalli per allenamenti HIIT e Tabata e le mie schede da palestra.\n\nIl timer mostra un conto alla rovescia ben leggibile, l\'attività successiva e il tempo totale rimanente, con l\'intero schermo che assume il colore della fase in corso, oltre a segnali sonori e vibrazione. Le schede tengono traccia di serie, ripetizioni e pesi, e ricordano se aumentare il carico la volta successiva.\n\nInterfaccia e logica sono scritte una sola volta con Kotlin Multiplatform e Compose Multiplatform e condivise tra Android e iOS. La logica di dominio è separata dall\'interfaccia e coperta da test eseguiti su entrambe le piattaforme.',
+    },
+    image: {
+      en: `${PROJECTS_IMAGES_BASE}/amaseset/en/cover.png`,
+      it: `${PROJECTS_IMAGES_BASE}/amaseset/it/cover.png`,
+    },
+    imageFill: true,
+    techStack: ['Kotlin Multiplatform', 'Compose Multiplatform', 'Material 3', 'Android', 'iOS'],
+    gallery: {
+      en: [1, 2, 3, 4].map((n) => `${PROJECTS_IMAGES_BASE}/amaseset/en/${n}.png`),
+      it: [1, 2, 3, 4].map((n) => `${PROJECTS_IMAGES_BASE}/amaseset/it/${n}.png`),
+    },
+    galleryPortrait: true,
+  },
   {
     id: 9,
     slug: 'albertomaserati',

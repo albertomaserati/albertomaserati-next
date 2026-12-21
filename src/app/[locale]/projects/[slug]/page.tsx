@@ -59,7 +59,11 @@ export default async function ProjectPage({
     project.longDescription?.en ??
     description;
   const techStack = project.techStack ?? [];
-  const gallery = project.gallery ?? [];
+  const image =
+    typeof project.image === 'string' ? project.image : project.image[typedLocale];
+  const gallery = Array.isArray(project.gallery)
+    ? project.gallery
+    : project.gallery?.[typedLocale] ?? [];
 
   return (
     <div className="min-h-screen">
@@ -90,9 +94,9 @@ export default async function ProjectPage({
               </p>
             </div>
             <div className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl bg-gray-200 dark:bg-gray-800">
-              {project.image ? (
+              {image ? (
                 <Image
-                  src={project.image}
+                  src={image}
                   alt={title}
                   fill
                   className={project.imageFill ? 'object-cover' : 'object-contain p-6'}
@@ -131,7 +135,7 @@ export default async function ProjectPage({
               <h2 className="text-2xl font-josefin font-semibold text-foreground">
                 {t('gallery')}
               </h2>
-              <GalleryLightbox images={gallery} title={title} />
+              <GalleryLightbox images={gallery} title={title} portrait={project.galleryPortrait} />
             </section>
           )}
         </div>

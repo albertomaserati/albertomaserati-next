@@ -12,6 +12,7 @@ export default function Projects() {
     ...project,
     title: project.title[locale] ?? project.title.en,
     description: project.description[locale] ?? project.description.en,
+    image: typeof project.image === 'string' ? project.image : project.image[locale],
   }));
 
   return (
